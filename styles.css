@@ -138,51 +138,83 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
 /* ---------- pharmacy hero band ---------- */
 
 .pharm-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 540px;
+  padding-block: 44px 40px;
   background: var(--green-900);
-  color: var(--cream);
-  border-bottom: 2px solid var(--gold);
-  padding-block: 24px 26px;
+  overflow: hidden;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  background: url('hero.jpg') center 22% / cover no-repeat;
+  transform: scale(1.02);
+}
+
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 61, 44, .88) 0%, rgba(11, 61, 44, .58) 44%, rgba(11, 61, 44, .88) 100%);
 }
 
 .pharm-hero-inner {
+  position: relative;
+  z-index: 1;
   display: grid;
   justify-items: center;
   text-align: center;
 }
 
-.hero-emblem { width: 58px; height: 58px; margin-bottom: 12px; }
+.hero-badge {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .6);
+  margin-bottom: 20px;
+}
+
+.hero-badge img { display: block; width: 74px; height: 74px; }
 
 .pharm-hero h1 {
-  font-size: clamp(1.45rem, 6.2vw, 2.35rem);
+  font-size: clamp(2.5rem, 11vw, 4.1rem);
   font-weight: 900;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--white);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #FFFFFF;
+  text-shadow: 0 2px 26px rgba(0, 0, 0, .38);
 }
 
 .hero-tag {
-  margin-top: 2px;
+  margin-top: 12px;
   font-size: var(--fs-15);
   font-weight: 600;
-  letter-spacing: .05em;
+  letter-spacing: .12em;
   color: var(--gold-soft);
 }
 
 .hero-line {
-  margin-top: 12px;
-  font-size: var(--fs-12);
+  margin-top: 18px;
+  font-size: var(--fs-13);
   line-height: 1.8;
-  color: #C6DACD;
-  max-width: 48ch;
+  color: #D6E3D9;
+  max-width: 30ch;
 }
 
 .hero-hours {
   display: inline-flex;
   align-items: center;
-  margin-top: 10px;
-  padding: 5px 14px 5px 12px;
-  border: 1px solid rgba(199, 162, 74, .45);
+  margin-top: 14px;
+  padding: 6px 16px 6px 14px;
+  border: 1px solid rgba(199, 162, 74, .55);
   border-radius: 100px;
+  background: rgba(11, 61, 44, .45);
   font-size: var(--fs-13);
   font-weight: 700;
   color: var(--gold-soft);
@@ -651,15 +683,23 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
   margin-bottom: var(--s3);
 }
 
-.primary {
+.panel {
   position: relative;
   background: var(--green-900);
   color: var(--cream);
-  border: 1px solid var(--green-900);
+  border-radius: 20px;
   border-top: 3px solid var(--gold);
-  border-radius: var(--radius);
-  padding: 20px 18px 22px;
+  padding: 22px 18px 4px;
   overflow: hidden;
+}
+
+.panel .primary {
+  position: static;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0 0 20px;
+  overflow: visible;
 }
 
 .primary-head {
@@ -730,9 +770,36 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 10px;
+  gap: 0;
+  margin-top: 0;
+  border-top: 1px solid rgba(199, 162, 74, .32);
 }
+
+.stat-grid .stat {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 15px 0;
+}
+
+.stat-grid .stat:nth-child(odd) {
+  padding-inline-end: 14px;
+  border-inline-end: 1px solid rgba(199, 162, 74, .18);
+}
+
+.stat-grid .stat:nth-child(even) { padding-inline-start: 14px; }
+
+.stat-grid .stat:nth-child(n+3) { border-top: 1px solid rgba(199, 162, 74, .18); }
+
+.stat-grid .stat-label { color: #A9C3B6; letter-spacing: .08em; }
+.stat-grid .stat-value { color: var(--white); }
+.stat-grid .stat-unit { color: #A9C3B6; }
+.stat-grid .stat-note { color: #B9CDC1; }
+.stat-grid .stat-cat { background: rgba(199, 162, 74, .16); color: var(--gold-soft); }
+.stat-grid .bmi-marker,
+.stat-grid .bmi-marker::after { background: var(--gold-soft); }
+.stat-grid .bmi-scale { color: #A9C3B6; }
 
 .stat {
   background: var(--card-bg);
@@ -1137,6 +1204,10 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
   letter-spacing: .01em;
 }
 
+/* ---------- mobile action dock ---------- */
+
+.dock { display: none; }
+
 /* ---------- footer ---------- */
 
 .site-footer {
@@ -1522,10 +1593,12 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
 }
 
 @media (min-width: 900px) {
-  .pharm-hero { padding-block: 44px 46px; }
-  .hero-emblem { width: 88px; height: 88px; margin-bottom: 16px; }
-  .pharm-hero h1 { font-size: 2.5rem; }
-  .hero-line { font-size: var(--fs-15); }
+  .pharm-hero { min-height: 580px; padding-block: 62px 58px; }
+  .hero-badge { width: 104px; height: 104px; margin-bottom: 24px; }
+  .hero-badge img { width: 88px; height: 88px; }
+  .pharm-hero h1 { font-size: clamp(3rem, 4.4vw, 4.6rem); }
+  .hero-tag { font-size: var(--fs-17); }
+  .hero-line { font-size: var(--fs-15); max-width: 52rem; }
   .bar-nav {
     display: flex;
     gap: 18px;
@@ -1546,13 +1619,45 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
   .cta { font-size: var(--fs-20); padding: 16px 20px; }
 }
 
+@media (max-width: 619px) {
+  body { padding-bottom: 72px; }
+  .dock {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+    background: rgba(251, 247, 239, .97);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -10px 26px -20px rgba(11, 61, 44, .8);
+  }
+  .dock a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    border-radius: 10px;
+    font-size: var(--fs-15);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .dock-call { background: var(--green-900); color: var(--cream); }
+  .dock-wa { background: var(--white); border: 1px solid rgba(37, 211, 102, .55); color: var(--green-900); }
+  .bar-actions { display: none; }
+  .pharm-hero { min-height: 520px; }
+}
+
 @media (max-width: 519px) {
   .bar-nav { display: none; }
   .hero-line { max-width: 32ch; }
   .seg-goal { flex-direction: column; }
   .seg-goal label { min-height: 38px; }
   .service-phones { grid-template-columns: 1fr; }
-  .bar-actions { display: grid; grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
