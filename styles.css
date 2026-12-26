@@ -177,9 +177,25 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
 }
 
 .hero-hours {
-  margin-top: 2px;
-  font-size: var(--fs-12);
-  color: #A9C3B6;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 5px 14px 5px 12px;
+  border: 1px solid rgba(199, 162, 74, .45);
+  border-radius: 100px;
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--gold-soft);
+  letter-spacing: .01em;
+}
+
+.hours-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-inline-end: 8px;
+  flex: none;
 }
 
 .hero-line .dot,
