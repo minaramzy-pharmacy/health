@@ -45,52 +45,51 @@
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap topbar-inner">
-    <span class="topbar-text">خدمة مجانية من <strong>صيدلية دكتور مينا رمزي</strong></span>
-    <span class="topbar-sep" aria-hidden="true">·</span>
-    <span class="topbar-text topbar-muted">فيصل، الجيزة</span>
-  </div>
-</div>
-
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="صيدلية دكتور مينا رمزي، أعلى الصفحة">
-      <img class="brand-mark" src="logo.svg" width="46" height="46" alt="">
-      <span class="brand-text">
-        <span class="brand-name">صيدلية دكتور مينا رمزي</span>
-        <span class="brand-tag">صحتك في يد أمينة</span>
-      </span>
-    </a>
-    <nav class="nav" aria-label="أقسام الصفحة">
-      <a href="#calc">الحاسبة</a>
-      <a href="#tips">نصائح</a>
-      <a href="#pharmacy">الصيدلية</a>
-    </nav>
+<header class="pharm-hero" id="top">
+  <div class="wrap pharm-hero-inner">
+    <img class="hero-emblem" src="logo.svg" width="72" height="72" alt="شعار صيدلية دكتور مينا رمزي">
+    <h1>صيدلية دكتور مينا رمزي</h1>
+    <p class="hero-tag">صحتك في يد أمينة</p>
+    <p class="hero-line">خدمة مجانية من الصيدلية في فيصل، الجيزة</p>
+    <p class="hero-hours">مفتوح يوميًا من 8 الصبح لـ 2 بعد نص الليل</p>
   </div>
 </header>
 
-<main id="top">
-
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <p class="eyebrow">حاسبة السعرات والدهون</p>
-      <h1>اعرف سعراتك<br><span class="h1-accent">في أقل من دقيقة</span></h1>
-      <p class="lead">احتياجك اليومي من السعرات، وتوزيع البروتين والدهون، ومؤشر كتلة جسمك، والوزن الصحي لطولك، في مكان واحد. من غير تسجيل ولا بيانات بتتسجّل.</p>
-      <ul class="hero-points">
-        <li>مجانًا بالكامل</li>
-        <li>النتايج تظهر على طول</li>
-        <li>مفيش تسجيل ولا بيانات بتتسجّل</li>
-      </ul>
+<div class="pharm-bar">
+  <div class="wrap pharm-bar-inner">
+    <a class="bar-brand" href="#top" aria-label="صيدلية دكتور مينا رمزي، أعلى الصفحة">
+      <span class="bar-badge"><img src="logo.svg" width="34" height="34" alt=""></span>
+      <span class="bar-name">صيدلية دكتور مينا رمزي</span>
+    </a>
+    <nav class="bar-nav" aria-label="أقسام الصفحة">
+      <a href="#calc">الحاسبة</a>
+      <a href="#track">متابعة الوزن</a>
+      <a href="#tips">نصائح</a>
+      <a href="#pharmacy">الصيدلية</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="bar-phone" href="tel:+201117717502" dir="ltr">0111 771 7502</a>
+      <a class="bar-phone" href="tel:+201287801063" dir="ltr">0128 780 1063</a>
+      <a class="bar-cta" href="#pharmacy"><span class="cta-sm">تعالى الصيدلية</span><span class="cta-lg">تعالى الصيدلية واسأل الصيدلي</span></a>
     </div>
-  </section>
+  </div>
+</div>
+
+<main>
 
   <section class="calc-section" id="calc" aria-labelledby="calc-title">
     <div class="wrap">
 
+      <header class="section-head calc-head">
+        <p class="eyebrow">حاسبة السعرات والدهون</p>
+        <h2 id="calc-title">اعرف سعراتك في أقل من دقيقة</h2>
+        <p class="section-sub">احتياجك اليومي من السعرات، وتوزيع البروتين والدهون، ومؤشر كتلة جسمك، والوزن الصحي لطولك، في مكان واحد. من غير تسجيل ولا بيانات بتتسجّل.</p>
+        <p class="hero-meta"><span>مجانًا بالكامل</span><span class="dot" aria-hidden="true">·</span><span>النتايج تظهر على طول</span></p>
+      </header>
+
       <form class="card calc-card" id="calc-form" novalidate>
         <div class="card-head">
-          <h2 id="calc-title">بياناتك</h2>
+          <h3>بياناتك</h3>
           <p class="card-sub">خد 30 ثانية، وبعدها الأرقام تظهر تحت.</p>
         </div>
 
@@ -247,22 +246,25 @@
             </ul>
           </article>
 
-          <details class="how">
-            <summary>إزاي طلّعنا الأرقام دي؟</summary>
-            <div class="how-body">
-              <ul>
-                <li><strong>الاحتياج في الراحة (BMR)</strong> بمعادلة Mifflin-St Jeor: للرجال 10×الوزن + 6.25×الطول − 5×السن + 5، وللستات نفس الحساب − 161 (الطول بالسم، الوزن بالكجم).</li>
-                <li><strong>الاحتياج مع الحركة (TDEE)</strong> = BMR × معامل الحركة: 1.2 ساكن، 1.375 خفيف، 1.55 متوسط، 1.725 نشيط، 1.9 نشيط جدًا.</li>
-                <li><strong>هدفك:</strong> تخس = ناقص 500 سعرة، تزيد = زايد 300 سعرة، تحافظ = نفس الاحتياج. ومش بننزل تحت 1200 سعرة للستات ولا 1500 للرجال.</li>
-                <li><strong>الجرامات:</strong> 25% بروتين و30% دهون و45% كربوهيدرات من سعراتك. البروتين والكربوهيدرات 4 سعرات للجرام، والدهون 9 سعرات للجرام.</li>
-                <li><strong>مؤشر كتلة الجسم:</strong> الوزن ÷ (الطول بالمتر)². <strong>الوزن الصحي:</strong> من 18.5×الطول² لـ 24.9×الطول².</li>
-                <li><strong>التقريب:</strong> السعرات لأقرب 10، والجرامات لأقرب 5. الفرق بين ±100 سعرة في اليوم مش فارق كبير.</li>
-              </ul>
-            </div>
-          </details>
 
         </div>
       </section>
+
+      <div class="service">
+        <div class="service-top">
+          <img class="service-mark" src="logo.svg" width="42" height="42" alt="">
+          <div>
+            <p class="service-kicker">الحاسبة دي خدمة مجانية من</p>
+            <p class="service-name">صيدلية دكتور مينا رمزي</p>
+          </div>
+        </div>
+        <p class="service-meta">فيصل، الجيزة · مفتوح يوميًا من 8 الصبح لـ 2 بعد نص الليل</p>
+        <div class="service-phones">
+          <a class="phone phone-light" href="tel:+201117717502" dir="ltr">0111 771 7502</a>
+          <a class="phone phone-light" href="tel:+201287801063" dir="ltr">0128 780 1063</a>
+        </div>
+        <p class="service-cta">تعالى الصيدلية واسأل الصيدلي</p>
+      </div>
 
       <noscript>
         <p class="noscript">الحاسبة محتاجة JavaScript شغّال في المتصفح عشان تحسب. فعّله وأعد تحميل الصفحة، والنصائح تحت شغالة عادي.</p>
@@ -271,12 +273,78 @@
     </div>
   </section>
 
+
+  <section class="track-section" id="track" aria-labelledby="track-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">متابعة الوزن</p>
+        <h2 id="track-title">سجّل وزنك وشوف مشوارك</h2>
+        <p class="section-sub">كل ما تقيس وزنك، سجّله هنا في ثانية. السجل بيفضل على جهازك، وبيوريك إنت بدأت منين ووصلت لفين.</p>
+      </header>
+
+      <div class="card track-card">
+        <form class="track-form" id="track-form" novalidate>
+          <div class="track-fields">
+            <div class="field">
+              <label class="label" for="t-weight">الوزن</label>
+              <div class="input-wrap">
+                <input class="input" id="t-weight" name="t-weight" type="number" inputmode="decimal" min="30" max="250" step="0.1" placeholder="82.5" autocomplete="off" required>
+                <span class="unit">كجم</span>
+              </div>
+              <p class="error" id="t-weight-error" hidden></p>
+            </div>
+            <div class="field">
+              <label class="label" for="t-date">التاريخ</label>
+              <input class="input" id="t-date" name="t-date" type="date">
+              <p class="error" id="t-date-error" hidden></p>
+            </div>
+          </div>
+          <button class="btn btn-add" type="submit">سجّل الوزن</button>
+          <p class="track-status" id="track-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="track-summary" id="track-summary" hidden>
+          <div class="track-stat">
+            <span class="track-stat-label">آخر وزن</span>
+            <span class="track-stat-value"><span id="t-current">—</span><span class="track-stat-unit">كجم</span></span>
+          </div>
+          <div class="track-stat">
+            <span class="track-stat-label">وزن البداية</span>
+            <span class="track-stat-value"><span id="t-start">—</span><span class="track-stat-unit">كجم</span></span>
+          </div>
+          <div class="track-stat">
+            <span class="track-stat-label">التغيير من البداية</span>
+            <span class="track-stat-value" id="t-change">—</span>
+          </div>
+          <div class="track-stat" id="t-range-box" hidden>
+            <span class="track-stat-label" id="t-range-label">الوزن الصحي لطولك</span>
+            <span class="track-stat-value track-stat-range" id="t-range">—</span>
+          </div>
+        </div>
+
+        <div class="track-chart-wrap" id="track-chart-wrap" hidden>
+          <div class="track-chart" id="track-chart"></div>
+          <ol class="track-list" id="track-list"></ol>
+          <div class="track-actions">
+            <button class="btn-ghost" type="button" id="track-clear">امسح كل السجل</button>
+          </div>
+        </div>
+
+        <p class="track-empty" id="track-empty">لسه مفيش وزن مسجّل. ابدأ بأول قياس النهاردة، وهتشوف هنا المشوار بيتحرك إزاي.</p>
+
+        <p class="track-note">البيانات دي محفوظة على جهازك إنت بس، جوه المتصفح. مفيش حساب ولا سيرفر ومحدش بيشوفها، ولو مسحت بيانات المتصفح السجل بيتمسح معاها.</p>
+      </div>
+
+      <p class="track-pharm">وجيب معاك السجل ده لما تيجي الصيدلية، والصيدلي يتابع معاك.</p>
+    </div>
+  </section>
+
   <section class="tips-section" id="tips" aria-labelledby="tips-title">
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow">نصائح للمريض</p>
         <h2 id="tips-title">٨ حاجات بسيطة بتفرق فعلًا</h2>
-        <p class="section-sub">مش حمية قاسية ولا وعود سريعة. حاجات عملية تقدر تبدأ بيها النهاردة، وكلها متأكدة من مصادر عالمية.</p>
+        <p class="section-sub">مش حمية قاسية ولا وعود سريعة. حاجات عملية تقدر تبدأ بيها النهاردة.</p>
       </header>
 
       <ol class="tips">
@@ -338,19 +406,18 @@
         </li>
       </ol>
 
-      <div class="sources">
-        <h3>المصادر</h3>
-        <ul>
-          <li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" rel="noopener" target="_blank">منظمة الصحة العالمية · Healthy diet</a></li>
-          <li><a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" rel="noopener" target="_blank">منظمة الصحة العالمية · Physical activity</a></li>
-          <li><a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" rel="noopener" target="_blank">منظمة الصحة العالمية · Obesity and overweight</a></li>
-          <li><a href="https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/tips-to-help-you-lose-weight/" rel="noopener" target="_blank">NHS · Tips to help you lose weight</a></li>
-          <li><a href="https://www.nhs.uk/conditions/overweight-and-obesity/" rel="noopener" target="_blank">NHS · Overweight and obesity in adults</a></li>
-          <li><a href="https://ods.od.nih.gov/factsheets/WeightLoss-Consumer/" rel="noopener" target="_blank">NIH Office of Dietary Supplements · Dietary Supplements for Weight Loss</a></li>
-        </ul>
+      <div class="signoff">
+        <img class="signoff-mark" src="logo.svg" width="36" height="36" alt="">
+        <div>
+          <p class="signoff-name">النصائح دي من صيدلية دكتور مينا رمزي</p>
+          <p class="signoff-note">ولو عندك سؤال عن أكل أو فيتامينات أو أي حاجة بتاخدها، اسأل الصيدلي في الصيدلية.</p>
+        </div>
       </div>
+
     </div>
   </section>
+
+  <div class="rule" aria-hidden="true"></div>
 
   <section class="safety-section" aria-labelledby="safety-title">
     <div class="wrap">
@@ -369,6 +436,8 @@
     </div>
   </section>
 
+  <div class="rule" aria-hidden="true"></div>
+
   <section class="pharmacy-section" id="pharmacy" aria-labelledby="pharmacy-title">
     <div class="wrap">
       <div class="pharmacy">
@@ -383,28 +452,30 @@
         <p class="pharmacy-lead">الحاسبة دي خدمة مجانية من الصيدلية. ولو محتاج حاجة للأكل أو الفيتامينات أو أي دواء، إحنا في فيصل ومستنيينك.</p>
 
         <dl class="pharmacy-facts">
-          <div>
+          <div class="fact fact-wide">
             <dt>العنوان</dt>
             <dd>شارع عبد المنعم رياض، متفرع من شارع الملك فيصل، فيصل، الجيزة</dd>
           </div>
-          <div>
+          <div class="fact">
             <dt>المواعيد</dt>
             <dd>يوميًا من 8 الصبح لـ 2 بعد نص الليل</dd>
           </div>
-          <div>
+          <div class="fact">
             <dt>التليفون</dt>
             <dd class="phones">
               <a class="phone" href="tel:+201117717502" dir="ltr">0111 771 7502</a>
               <a class="phone" href="tel:+201287801063" dir="ltr">0128 780 1063</a>
             </dd>
           </div>
-          <div>
+          <div class="fact fact-wide">
             <dt>فيسبوك</dt>
             <dd><a class="link" href="https://www.facebook.com/profile.php?id=61596935806660" rel="noopener" target="_blank">صفحة الصيدلية على فيسبوك</a></dd>
           </div>
         </dl>
 
         <p class="cta">تعالى الصيدلية واسأل الصيدلي</p>
+
+        <p class="pharmacy-colophon"><span>صيدلية دكتور مينا رمزي</span><span class="dot" aria-hidden="true">·</span><span>فيصل، الجيزة</span></p>
       </div>
     </div>
   </section>
@@ -420,5 +491,6 @@
 
 <script src="calc.js"></script>
 <script src="app.js"></script>
+<script src="track.js"></script>
 </body>
 </html>
