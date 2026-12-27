@@ -548,3 +548,5 @@ h1 em{font-style:normal;color:var(--gold)}
   *{transition:none!important;animation:none!important}
   html{scroll-behavior:auto}
 }
+
+.num{unicode-bidi:isolate;direction:ltr}
