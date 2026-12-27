@@ -367,6 +367,29 @@
   </a>
 </nav>
 
+<script>
+/* tracker date field: show dd/mm/yyyy in Arabic-Indic digits over the native picker */
+(function () {
+  var input = document.getElementById('t-date');
+  var view = document.getElementById('t-date-view');
+  if (!input || !view) return;
+  var ar = '٠١٢٣٤٥٦٧٨٩';
+  function arabic(s) { return String(s).replace(/[0-9]/g, function (c) { return ar[+c]; }); }
+  function render() {
+    var v = input.value;
+    if (!v) { view.textContent = 'يوم/شهر/سنة'; view.classList.add('is-empty'); return; }
+    var p = v.split('-');
+    if (p.length !== 3) { view.textContent = v; return; }
+    view.classList.remove('is-empty');
+    view.textContent = arabic(p[2] + '/' + p[1] + '/' + p[0]);
+  }
+  render();
+  input.addEventListener('input', render);
+  input.addEventListener('change', render);
+  window.addEventListener('load', render);
+  [0, 200, 800, 2000].forEach(function (t) { setTimeout(render, t); });
+})();
+</script>
 <script src="calc.js"></script>
 <script src="app.js"></script>
 <script src="track.js"></script>
