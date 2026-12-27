@@ -187,11 +187,11 @@
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" style="direction:ltr" role="img" aria-label="رسم بياني لتغير الوزن من ' + one(data[0].w) + ' كجم لـ ' + one(data[data.length - 1].w) + ' كجم">';
     svg += '<line x1="' + padL + '" y1="' + base + '" x2="' + (W - padR) + '" y2="' + base + '" stroke="#E4DBC7" stroke-width="1"/>';
-    svg += '<path d="' + area + '" fill="rgba(31,107,79,.10)"/>';
+    svg += '<path d="' + area + '" fill="rgba(11,34,57,.08)"/>';
     svg += '<path d="' + line + '" fill="none" stroke="#1F6B4F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
     pts.forEach(function (p, i) {
       var lastDot = i === pts.length - 1;
-      svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (lastDot ? 4.5 : 3.5) + '" fill="' + (lastDot ? '#0B3D2C' : '#FFFFFF') + '" stroke="' + (lastDot ? '#0B3D2C' : '#1F6B4F') + '" stroke-width="2"><title>' + one(data[i].w) + ' كجم</title></circle>';
+      svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (lastDot ? 4.5 : 3.5) + '" fill="' + (lastDot ? '#0B2239' : '#FFFFFF') + '" stroke="' + (lastDot ? '#0B2239' : '#0B2239') + '" stroke-width="2"><title>' + one(data[i].w) + ' كجم</title></circle>';
     });
 
     var top = one(Math.max.apply(null, ws));
