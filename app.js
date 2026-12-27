@@ -21,10 +21,12 @@
     protein: document.getElementById('r-protein'),
     fat: document.getElementById('r-fat'),
     carbs: document.getElementById('r-carbs'),
-    note: document.getElementById('r-note')
+    note: document.getElementById('r-note'),
+    eyebrow: document.getElementById('r-eyebrow')
   };
 
   var age = 28;
+  var touched = false;
   var nf = new Intl.NumberFormat('en-US');
   var nf1 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 
@@ -56,6 +58,7 @@
   }
 
   function render() {
+    if (el.eyebrow) el.eyebrow.textContent = touched ? 'نتيجتك دلوقتي' : 'مثال توضيحي';
     var input = currentInput();
     var keep = window.CalorieCalc.compute(input);
     var lose = window.CalorieCalc.compute(Object.assign({}, input, { goal: 'lose' }));
@@ -86,21 +89,23 @@
     el.result.hidden = false;
   }
 
-  el.weight.addEventListener('input', syncLabels);
-  el.height.addEventListener('input', syncLabels);
+  el.weight.addEventListener('input', function () { touched = true; syncLabels(); render(); });
+  el.height.addEventListener('input', function () { touched = true; syncLabels(); render(); });
 
   form.querySelectorAll('.step-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
+      touched = true;
       age = Math.min(90, Math.max(18, age + Number(btn.dataset.step)));
       syncLabels();
+      render();
     });
   });
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    render();
-    el.result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  form.addEventListener('change', function (e) {
+    if (e.target && (e.target.name === 'sex' || e.target.name === 'activity')) { touched = true; render(); }
   });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
 
   syncLabels();
+  render();
 })();
