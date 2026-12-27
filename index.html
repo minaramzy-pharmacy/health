@@ -72,28 +72,116 @@
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-img"><img src="hero.jpg" alt="خضار وفاكهة طازجة"></div>
-    <div class="hero-veil"></div>
-    <div class="hero-body">
-      <span class="hero-kicker"><span class="dot"></span> مفتوح يوميًا 8 الصبح لـ 2 بالليل</span>
-      <h1>ابدأ رحلتك نحو<br><em>الوزن المثالي</em></h1>
-      <p>حاسبة سعرات ووزن صحي، ونصايح أكل عملية من صيدلي في فيصل — من غير تسجيل.</p>
-      <a class="cta" href="#calc">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-        احسب أرقامك دلوقتي
-      </a>
+  <section class="intro">
+    <h1>احسب سعراتك ووزنك الصحي</h1>
+    <p>حرّك المؤشرات والأرقام بتتحدّث لوحدها، من غير تسجيل ولا بيانات.</p>
+  </section>
+
+  <section class="sec" id="calc">
+    <div class="card calc-card">
+      <div class="calc-head">
+        <h2 class="calc-title">حاسبة السعرات والوزن</h2>
+        <span class="calc-badge">مجانية</span>
+      </div>
+
+      <form id="calc-form" novalidate>
+
+        <div class="field">
+          <div class="seg seg-2" role="radiogroup" aria-label="النوع">
+            <label><input type="radio" name="sex" value="male" checked><span>ذكر</span></label>
+            <label><input type="radio" name="sex" value="female"><span>أنثى</span></label>
+          </div>
+        </div>
+
+        <div class="field sliders">
+          <div class="slider">
+            <div class="slider-top">
+              <span class="field-label">الوزن</span>
+              <span class="field-val"><b id="w-val">85</b> كجم</span>
+            </div>
+            <input class="range" type="range" id="weight" min="40" max="200" step="0.5" value="85" aria-label="الوزن بالكيلوجرام">
+          </div>
+          <div class="slider">
+            <div class="slider-top">
+              <span class="field-label">الطول</span>
+              <span class="field-val"><b id="h-val">175</b> سم</span>
+            </div>
+            <input class="range" type="range" id="height" min="140" max="210" step="1" value="175" aria-label="الطول بالسنتيمتر">
+          </div>
+        </div>
+
+        <div class="field age-row">
+          <span class="field-label">السن</span>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-step="-1" aria-label="أقل">−</button>
+            <span class="step-val"><b id="age-val">28</b> سنة</span>
+            <button type="button" class="step-btn" data-step="1" aria-label="أكتر">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-top"><span class="field-label">مستوى الحركة</span></div>
+          <div class="seg seg-4" role="radiogroup" aria-label="مستوى الحركة">
+            <label><input type="radio" name="activity" value="sedentary"><span>قليل</span></label>
+            <label><input type="radio" name="activity" value="light"><span>خفيف</span></label>
+            <label><input type="radio" name="activity" value="moderate" checked><span>متوسط</span></label>
+            <label><input type="radio" name="activity" value="active"><span>عالي</span></label>
+          </div>
+        </div>
+
+      </form>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="result-top">
+          <div>
+            <span class="result-eyebrow" id="r-eyebrow">مثال توضيحي</span>
+            <div class="bmi"><b id="r-bmi">27.8</b><span>BMI</span></div>
+          </div>
+          <span class="chip chip-over" id="bmi-chip">زيادة في الوزن</span>
+        </div>
+
+        <div class="bmi-track" aria-hidden="true">
+          <span class="bmi-zone z1"></span><span class="bmi-zone z2"></span><span class="bmi-zone z3"></span><span class="bmi-zone z4"></span>
+          <span class="bmi-pin" id="bmi-pin"></span>
+        </div>
+
+        <div class="kcal">
+          <div class="kcal-row">
+            <span class="kcal-label">
+              <span class="kcal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v8"/><path d="M7 7.5a7 7 0 1 0 10 0"/></svg></span>
+              سعرات التخسيس
+            </span>
+            <span class="kcal-val"><b id="r-lose">2,300</b> سعر/يوم</span>
+          </div>
+          <div class="kcal-row">
+            <span class="kcal-label">
+              <span class="kcal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7.5A8.5 8.5 0 1 1 8.2 4.3"/><path d="M20 3.5v4h-4"/></svg></span>
+              سعرات الثبات
+            </span>
+            <span class="kcal-val"><b id="r-keep">2,800</b> سعر/يوم</span>
+          </div>
+        </div>
+
+        <div class="result-facts">
+          <div class="fact">
+            <span class="fact-label">الوزن الصحي لطولك</span>
+            <span class="fact-val" id="r-range">من 56.7 لـ 76.3 كجم</span>
+          </div>
+          <div class="macro-grid">
+            <span class="macro-cell"><b id="r-protein">145</b><i>بروتين</i></span>
+            <span class="macro-cell"><b id="r-fat">75</b><i>دهون</i></span>
+            <span class="macro-cell"><b id="r-carbs">260</b><i>كارب</i></span>
+          </div>
+        </div>
+
+        <p class="result-note" id="r-note">الأرقام تقديرية للبالغين الأصحاء.</p>
+      </div>
     </div>
   </section>
 
-  <section class="trust">
-    <span class="trust-ico">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 6v5.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-2.5Z"/><path d="m9 12 2 2 4-4.5"/></svg>
-    </span>
-    <div class="trust-txt"><b>خدمة مجانية</b> من صيدلية في فيصل — من غير تسجيل ولا بيانات بتتسجّل.</div>
-  </section>
 
-  <section class="sec">
+
+  <section class="sec sec-first">
     <div class="sec-head">
       <h2 class="sec-title">ليه صيدلية دكتور مينا رمزي؟</h2>
     </div>
@@ -121,108 +209,16 @@
     </div>
   </section>
 
-  <section class="sec" id="calc">
-    <div class="sec-head">
-      <h2 class="sec-title">حاسبة السعرات والوزن</h2>
-      <span class="sec-note">دقيقة واحدة</span>
-    </div>
 
-    <div class="card calc-card">
-      <form id="calc-form" novalidate>
+  
 
-        <div class="field">
-          <div class="field-top"><span class="field-label">النوع</span></div>
-          <div class="seg seg-2" role="radiogroup" aria-label="النوع">
-            <label><input type="radio" name="sex" value="male" checked><span>ذكر</span></label>
-            <label><input type="radio" name="sex" value="female"><span>أنثى</span></label>
-          </div>
-        </div>
-
-        <div class="field">
-          <div class="field-top">
-            <span class="field-label">الوزن</span>
-            <span class="field-val"><b id="w-val">85</b> كجم</span>
-          </div>
-          <input class="range" type="range" id="weight" min="40" max="200" step="0.5" value="85" aria-label="الوزن بالكيلوجرام">
-        </div>
-
-        <div class="field">
-          <div class="field-top">
-            <span class="field-label">الطول</span>
-            <span class="field-val"><b id="h-val">175</b> سم</span>
-          </div>
-          <input class="range" type="range" id="height" min="140" max="210" step="1" value="175" aria-label="الطول بالسنتيمتر">
-        </div>
-
-        <div class="field field-row">
-          <span class="field-label">السن</span>
-          <div class="stepper">
-            <button type="button" class="step-btn" data-step="-1" aria-label="أقل">−</button>
-            <span class="step-val"><b id="age-val">28</b> سنة</span>
-            <button type="button" class="step-btn" data-step="1" aria-label="أكتر">+</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <div class="field-top"><span class="field-label">مستوى الحركة</span></div>
-          <div class="seg seg-4" role="radiogroup" aria-label="مستوى الحركة">
-            <label><input type="radio" name="activity" value="sedentary"><span>قليل</span></label>
-            <label><input type="radio" name="activity" value="light"><span>خفيف</span></label>
-            <label><input type="radio" name="activity" value="moderate" checked><span>متوسط</span></label>
-            <label><input type="radio" name="activity" value="active"><span>عالي</span></label>
-          </div>
-        </div>
-
-        <button class="btn-primary" type="submit">احسب أرقامي</button>
-      </form>
-    </div>
-
-    <div class="card result" id="result" hidden>
-      <div class="result-top">
-        <span class="result-eyebrow">نتيجتك</span>
-        <span class="chip" id="bmi-chip">وزن طبيعي</span>
-      </div>
-
-      <div class="bmi">
-        <div class="bmi-num"><b id="r-bmi">24.5</b><span>BMI</span></div>
-        <div class="bmi-meta">
-          <div class="bmi-label">مؤشر كتلة الجسم</div>
-          <div class="bmi-track" aria-hidden="true">
-            <span class="bmi-zone z1"></span><span class="bmi-zone z2"></span><span class="bmi-zone z3"></span><span class="bmi-zone z4"></span>
-            <span class="bmi-pin" id="bmi-pin"></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="kcal">
-        <div class="kcal-row">
-          <span class="kcal-label"><span class="kcal-dot lose"></span> سعرات التخسيس</span>
-          <span class="kcal-val"><b id="r-lose">1,650</b> سعر/يوم</span>
-        </div>
-        <div class="kcal-row">
-          <span class="kcal-label"><span class="kcal-dot keep"></span> سعرات الثبات</span>
-          <span class="kcal-val"><b id="r-keep">2,150</b> سعر/يوم</span>
-        </div>
-      </div>
-
-      <div class="result-facts">
-        <div class="fact">
-          <span class="fact-label">الوزن الصحي لطولك</span>
-          <span class="fact-val" id="r-range">من 56.7 لـ 76.3 كجم</span>
-        </div>
-        <div class="fact-block">
-          <span class="fact-label">توزيع البروتين والدهون والكربوهيدرات</span>
-          <div class="macro-grid">
-            <span class="macro-cell"><b id="r-protein">120</b><i>جم بروتين</i></span>
-            <span class="macro-cell"><b id="r-fat">60</b><i>جم دهون</i></span>
-            <span class="macro-cell"><b id="r-carbs">200</b><i>جم كارب</i></span>
-          </div>
-        </div>
-      </div>
-
-      <p class="result-note" id="r-note">الأرقام تقديرية للبالغين الأصحاء.</p>
-    </div>
-  </section>
+  <div class="lead-cta">
+    <a class="btn-primary" href="#pharmacy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      تعالى الصيدلية واسأل الصيدلي
+    </a>
+    <p class="lead-note">الحاسبة مجانية، وبتشتغل على موبايلك من غير ما تسجّل.</p>
+  </div>
 
   <section class="sec" id="tips">
     <div class="sec-head">
